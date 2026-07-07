@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Dashboard — POSH Compass</title>
+<meta name="description" content="Employee view: personal score, attempts, certification status, improvement trend, scenario history and certificate download.">
+<link rel="stylesheet" href="css/styles.css">
+<style>
+  @media print {
+    body.print-cert > :not(#cert-modal) { display: none !important; }
+    body.print-cert #cert-modal { position: static; display: block; background: none; padding: 0; }
+    body.print-cert #cert-modal .modal { max-width: none; box-shadow: none; padding: 0; }
+    body.print-cert #cert-modal .close, body.print-cert #cert-modal .no-print { display: none !important; }
+  }
+</style>
+</head>
+<body class="dash-body">
+
+<div class="dash-layout">
+
+  <aside class="dash-side">
+    <div id="side-brand"></div>
+    <span class="grp">My workspace</span>
+    <a href="employee.html" class="active"><span data-icon="gauge" data-size="17"></span> Dashboard</a>
+    <a href="assessment.html"><span data-icon="clipboard" data-size="17"></span> My Assessments</a>
+    <a href="#certificate-card"><span data-icon="ribbon" data-size="17"></span> My Certificates</a>
+    <span class="grp">Views</span>
+    <a href="dashboard.html"><span data-icon="building" data-size="17"></span> Organisation View</a>
+    <a href="index.html"><span data-icon="compassPts" data-size="17"></span> Public Site</a>
+    <div class="side-foot">Priya Sharma<br>ID <span class="mono">EMP-0384</span> · ABC Pvt. Ltd.</div>
+  </aside>
+
+  <main class="dash-main">
+    <div class="dash-header">
+      <div>
+        <h1>Welcome, Priya Sharma</h1>
+        <div class="sub">Employee ID <span class="mono">EMP-0384</span> · ABC Pvt. Ltd.</div>
+      </div>
+      <span class="badge badge-good">✓ Certified Individual · since 28 May 2026</span>
+    </div>
+
+    <div class="tile-row">
+      <div class="tile">
+        <div class="t-label">Personal score (certified attempt)</div>
+        <div class="t-value">86%</div>
+        <div class="t-delta">Threshold: 80% · <span class="up">cleared</span></div>
+      </div>
+      <div class="tile">
+        <div class="t-label">Assessments attempted</div>
+        <div class="t-value">12</div>
+        <div class="t-delta">6 scored attempts · 6 practice runs</div>
+      </div>
+      <div class="tile">
+        <div class="t-label">Certification status</div>
+        <div class="t-value" style="font-size:1.25rem;padding-top:6px"><span class="badge badge-good">✓ Certified</span></div>
+        <div class="t-delta">Valid for the current audit cycle</div>
+      </div>
+      <div class="tile">
+        <div class="t-label">Improvement trend</div>
+        <div class="t-value">+22 <span class="muted" style="font-size:1rem">pts</span></div>
+        <div class="t-delta"><span class="up">▲</span> from 64% (first attempt) to 86%</div>
+      </div>
+    </div>
+
+    <div class="card-grid cols-2 mb-3" style="align-items:start">
+      <div class="chart-card">
+        <div class="c-head">
+          <div>
+            <div class="c-title">Score across attempts</div>
+            <div class="c-sub">Scored attempts, Feb – May 2026 · the 80% line is the certification threshold</div>
+          </div>
+        </div>
+        <div class="c-plot" id="chart-attempts"></div>
+        <details class="data-view"><summary>View data table</summary><div class="table-wrap" id="table-attempts"></div></details>
+      </div>
+
+      <div class="chart-card" id="certificate-card">
+        <div class="c-head">
+          <div>
+            <div class="c-title">My certificate</div>
+            <div class="c-sub">Issued on the certified attempt · verifiable by audit log reference</div>
+          </div>
+        </div>
+        <div class="certificate" style="padding:30px 22px;margin-top:12px">
+          <div class="c-brand">✦ POSH COMPASS</div>
+          <h2 style="font-size:1.3rem">Certificate of Completion</h2>
+          <p class="small muted">This is to certify that</p>
+          <div class="c-name" style="font-size:1.5rem">Priya Sharma</div>
+          <p class="c-score small">has successfully completed the POSH Assessment with a score of <strong>86%</strong></p>
+          <div class="c-ref">CERT-2026-EMP0384 · AUD-LOG-2026-8C41F2A0 · 28 May 2026</div>
+        </div>
+        <div class="flex mt-2">
+          <button class="btn btn-orange" id="btn-cert">⬇ Download Certificate</button>
+          <span class="small muted">PDF via print dialog</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="chart-card">
+      <div class="c-head">
+        <div>
+          <div class="c-title">Scenario history</div>
+          <div class="c-sub">Every attempt is evidence — each row carries its audit log reference</div>
+        </div>
+        <a class="btn btn-ghost btn-sm" href="assessment.html">New attempt →</a>
+      </div>
+      <div class="table-wrap mt-2">
+        <table class="data-table">
+          <thead>
+            <tr><th>Date</th><th>Assessment</th><th>Format</th><th class="num">Score</th><th>Status</th><th>Evidence ref</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>28 May 2026</td><td>Workplace Scenario Set 3</td><td>Case Study + Simulation</td><td class="num">86%</td><td><span class="badge badge-good">✓ Certified</span></td><td class="mono">AUD-LOG-2026-8C41F2A0</td></tr>
+            <tr><td>19 May 2026</td><td>Workplace Scenario Set 2</td><td>Simulation</td><td class="num">84%</td><td><span class="badge badge-good">✓ Passed</span></td><td class="mono">AUD-LOG-2026-77D21E4B</td></tr>
+            <tr><td>08 May 2026</td><td>IC Responsibilities</td><td>MCQ</td><td class="num">81%</td><td><span class="badge badge-good">✓ Passed</span></td><td class="mono">AUD-LOG-2026-61B90C77</td></tr>
+            <tr><td>24 Apr 2026</td><td>POSH Act Recall — Basics</td><td>Fill in the Blanks</td><td class="num">76%</td><td><span class="badge badge-warning">◷ Re-training</span></td><td class="mono">AUD-LOG-2026-4F002A19</td></tr>
+            <tr><td>10 Mar 2026</td><td>POSH Awareness Quiz</td><td>MCQ</td><td class="num">71%</td><td><span class="badge badge-warning">◷ Re-training</span></td><td class="mono">AUD-LOG-2026-2E88B3D0</td></tr>
+            <tr><td>14 Feb 2026</td><td>Baseline Assessment</td><td>Mixed</td><td class="num">64%</td><td><span class="badge badge-critical">✕ Below threshold</span></td><td class="mono">AUD-LOG-2026-1A45C9F2</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <p class="small muted mt-3">Scores and certificates are computed by the assessment engine and cannot be edited. Your data is visible to you and your organisation's admin — never to other employees.</p>
+  </main>
+</div>
+
+<!-- Certificate modal (print target) -->
+<div class="modal-overlay" id="cert-modal">
+  <div class="modal wide">
+    <button class="close" data-close-cert aria-label="Close">✕</button>
+    <div class="certificate">
+      <div class="c-brand">✦ POSH COMPASS</div>
+      <h2>Certificate of Completion</h2>
+      <p class="small muted">This is to certify that</p>
+      <div class="c-name">Priya Sharma</div>
+      <p class="c-score">has successfully completed the POSH Assessment<br>with a score of <strong>86%</strong> (threshold: 80%)</p>
+      <p class="small muted">ABC Pvt. Ltd. · Assessed on the POSH Compass platform</p>
+      <div class="c-ref">Certificate ID: CERT-2026-EMP0384 &nbsp;·&nbsp; Audit log ref: AUD-LOG-2026-8C41F2A0 &nbsp;·&nbsp; Issued: 28 May 2026</div>
+      <div class="seal">Verified<br>80%+<br>Score</div>
+    </div>
+    <div class="flex mt-3 no-print" style="justify-content:center">
+      <button class="btn btn-orange" id="btn-print-cert">Print / Save as PDF</button>
+      <span class="small muted">Auditors verify this certificate by its audit log reference.</span>
+    </div>
+  </div>
+</div>
+
+<script src="js/main.js"></script>
+<script src="js/employee.js"></script>
+<script>document.getElementById("side-brand").innerHTML = PC.brand("index.html", true);</script>
+</body>
+</html>

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Organisation Dashboard — POSH Compass</title>
+<meta name="description" content="Admin view: readiness score, completion rate, certifications, risk indicators and audit status.">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="dash-body">
+
+<div class="dash-layout">
+
+  <!-- ===== Sidebar ===== -->
+  <aside class="dash-side">
+    <div id="side-brand"></div>
+    <span class="grp">Organisation</span>
+    <a href="dashboard.html" class="active"><span data-icon="gauge" data-size="17"></span> Dashboard</a>
+    <a href="assessment.html"><span data-icon="clipboard" data-size="17"></span> Assessments</a>
+    <a href="audit.html"><span data-icon="scale" data-size="17"></span> Audit</a>
+    <span class="grp">Views</span>
+    <a href="employee.html"><span data-icon="users" data-size="17"></span> Employee View</a>
+    <a href="index.html"><span data-icon="compassPts" data-size="17"></span> Public Site</a>
+    <div class="side-foot">ABC Pvt. Ltd.<br>Org ID <span class="mono">PC-ORG-2026-4417</span></div>
+  </aside>
+
+  <!-- ===== Main ===== -->
+  <main class="dash-main">
+    <div class="dash-header">
+      <div>
+        <h1>Dashboard Overview</h1>
+        <div class="sub">ABC Pvt. Ltd. · 1,240 employees · Reporting period: 1 Apr – 30 Jun 2026</div>
+      </div>
+      <div class="flex">
+        <span class="badge badge-good">✓ POSH Ready · achieved 26 Jun 2026</span>
+        <a class="btn btn-green btn-sm" href="audit.html">Audit Module</a>
+      </div>
+    </div>
+
+    <!-- KPI tiles -->
+    <div class="tile-row">
+      <div class="tile">
+        <div class="t-label">Employees assessed</div>
+        <div class="t-value">1,204</div>
+        <div class="t-delta"><span class="up">▲ +64</span> vs May 2026</div>
+      </div>
+      <div class="tile">
+        <div class="t-label">Assessment completion rate</div>
+        <div class="t-value">97.1%</div>
+        <div class="t-delta">1,204 of 1,240 employees</div>
+      </div>
+      <div class="tile">
+        <div class="t-label">Certified individuals (80%+)</div>
+        <div class="t-value">1,181</div>
+        <div class="t-delta"><span class="up">▲ +58</span> vs May 2026</div>
+      </div>
+      <div class="tile">
+        <div class="t-label">Average score</div>
+        <div class="t-value">84.6%</div>
+        <div class="t-delta"><span class="up">▲ +1.8 pts</span> vs May 2026</div>
+      </div>
+    </div>
+
+    <!-- Readiness hero -->
+    <div class="chart-card mb-3">
+      <div class="c-head">
+        <div>
+          <div class="c-title">Organisation readiness score</div>
+          <div class="c-sub">Share of all 1,240 employees certified with 80%+ · threshold for POSH Ready: 95%</div>
+        </div>
+        <span class="badge badge-good">✓ Threshold met — status recorded</span>
+      </div>
+      <div style="display:flex;gap:34px;align-items:center;flex-wrap:wrap;margin-top:14px">
+        <div style="font-family:var(--serif);font-size:3.4rem;font-weight:700;line-height:1;color:var(--green-900)">95.2<span style="font-size:1.6rem">%</span></div>
+        <div style="flex:1;min-width:240px">
+          <div class="meter" style="margin-top:16px">
+            <div class="fill" style="width:95.2%"></div>
+            <div class="threshold" style="left:95%" data-label="95% = POSH Ready"></div>
+          </div>
+          <div class="meter-scale"><span>0%</span><span>50%</span><span>100%</span></div>
+        </div>
+      </div>
+      <p class="small muted" style="margin-top:12px">Recomputed after every submission. When the fill crosses the 95% line, POSH Ready status is recorded automatically and audit booking unlocks.
+      Readiness is tracked at organisation level only — departmental breakdowns are deliberately not collected, to protect confidentiality.</p>
+    </div>
+
+    <!-- Charts -->
+    <div class="card-grid cols-2 mb-3">
+      <div class="chart-card">
+        <div class="c-head">
+          <div>
+            <div class="c-title">Assessments completed per week</div>
+            <div class="c-sub">Last 12 weeks · hover for values</div>
+          </div>
+        </div>
+        <div class="c-plot" id="chart-trend"></div>
+        <details class="data-view"><summary>View data table</summary><div class="table-wrap" id="table-trend"></div></details>
+      </div>
+      <div class="chart-card">
+        <div class="c-head">
+          <div>
+            <div class="c-title">Score distribution</div>
+            <div class="c-sub">1,204 assessed employees by score band · 80%+ certifies</div>
+          </div>
+        </div>
+        <div class="c-plot" id="chart-dist"></div>
+        <details class="data-view"><summary>View data table</summary><div class="table-wrap" id="table-dist"></div></details>
+      </div>
+    </div>
+
+    <!-- Risk indicators -->
+    <h2 class="h-sm mb-2" style="font-family:var(--sans)">Risk indicators</h2>
+    <div class="card-grid cols-3 mb-3">
+      <div class="tile">
+        <div class="flex spread">
+          <div class="t-label">Behavioural risk index</div>
+          <span class="badge badge-warning">▲ Moderate</span>
+        </div>
+        <div class="t-value">18.4<span class="muted" style="font-size:1rem"> / 100</span></div>
+        <p class="small muted mt-1">Weighted rate of low-scoring choices in high-impact scenarios. Below 10 is low; 25+ is serious.</p>
+      </div>
+      <div class="tile">
+        <div class="flex spread">
+          <div class="t-label">High-risk scenario exposure</div>
+          <span class="badge badge-serious">⚑ Needs attention</span>
+        </div>
+        <div class="t-value">12.6%</div>
+        <p class="small muted mt-1">Employees who chose a harmful option in at least one simulation. Each is flagged for targeted re-training.</p>
+      </div>
+      <div class="tile">
+        <div class="flex spread">
+          <div class="t-label">Re-training trigger rate</div>
+          <span class="badge badge-good">✓ Within range</span>
+        </div>
+        <div class="t-value">1.9%</div>
+        <p class="small muted mt-1">23 of 1,204 assessed scored below 80% and re-entered training. Re-attempts are free.</p>
+      </div>
+    </div>
+
+    <!-- Audit status -->
+    <div class="chart-card">
+      <div class="c-head">
+        <div>
+          <div class="c-title">Audit status — Jijiwisha Society</div>
+          <div class="c-sub">Booking ref <span class="mono">PC-AUD-2026-091B</span> · booked 18 Jun 2026</div>
+        </div>
+        <a class="btn btn-ghost btn-sm" href="audit.html">Open audit module →</a>
+      </div>
+      <div class="mini-track">
+        <div class="mt-step done"><span class="node">✓</span><strong>Audit booked</strong>18 Jun 2026</div>
+        <div class="mt-step done"><span class="node">✓</span><strong>Documents uploaded</strong>4 of 4 verified</div>
+        <div class="mt-step current"><span class="node">3</span><strong>IC verification</strong>In progress</div>
+        <div class="mt-step"><span class="node">4</span><strong>Evidence pack</strong>Pending</div>
+        <div class="mt-step"><span class="node">5</span><strong>Compliance report</strong>Pending</div>
+      </div>
+    </div>
+
+    <p class="small muted mt-3">All figures on this page are backed by audit-log references. Certification counts and readiness are computed by the scoring engine — they cannot be edited manually.</p>
+  </main>
+</div>
+
+<script src="js/main.js"></script>
+<script src="js/dashboard.js"></script>
+<script>document.getElementById("side-brand").innerHTML = PC.brand("index.html", true);</script>
+</body>
+</html>

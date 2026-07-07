@@ -1,0 +1,7 @@
+# Local working files — not part of the deployable site
+.claude/
+old website/
+*.zip
+error_log
+Thumbs.db
+desktop.ini
